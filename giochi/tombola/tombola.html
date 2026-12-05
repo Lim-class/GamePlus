@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tombola Napoletana - Creatore Cartelle & Stampa A4 - GAME+</title>
+    
+    <!-- Fogli di stile divisi per vista/funzionalità -->
+    <link rel="stylesheet" href="css/tombola-base.css">
+    <link rel="stylesheet" href="css/tombola-studio.css">
+    <link rel="stylesheet" href="css/tombola-a4.css">
+    <link rel="stylesheet" href="css/tombola-game.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+</head>
+<body>
+
+    <div class="top-bar no-print">
+        <a href="../../index.html" class="btn-home">⬅️ Dashboard</a>
+        <h1>🎱 TOMBOLA STUDIO</h1>
+        <div class="top-tabs">
+            <button id="tab-btn-demo" class="tab-btn active" onclick="cambiaVista('demo')">🎨 Demo & Grafica Cartelle</button>
+            <button id="tab-btn-a4" class="tab-btn" onclick="cambiaVista('a4')">📄 Anteprima Foglio A4 (<span id="tab-a4-per-page">14</span>/pag)</button>
+            <!-- <button id="tab-btn-game" class="tab-btn" onclick="cambiaVista('game')">🎲 Gioca & Tabellone</button>
+        --> </div>
+    </div>
+
+    <!-- =========================================================
+         1. VISTA DEMO & EDITOR GRAFICO CARTELLE
+         ========================================================= -->
+    <div id="view-demo" class="studio-layout no-print">
+        
+        <aside class="studio-sidebar">
+            <div class="sidebar-header">
+                <h2>🛠️ Personalizza Cartelle</h2>
+                <button class="btn-secondary btn-xs" onclick="ripristinaDemoDefault()">Reset</button>
+            </div>
+
+            <div class="control-group">
+                <h3>💾 Progetto JSON</h3>
+                <div class="json-actions-row">
+                    <button class="btn-primary btn-xs" onclick="esportaProgettoJSON()">💾 Esporta JSON</button>
+                    <button class="btn-warning btn-xs" onclick="document.getElementById('file-import-json').click()">📂 Importa JSON</button>
+                    <input type="file" id="file-import-json" accept=".json,application/json" class="hidden" onchange="importaProgettoJSON(event)">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>1. Orientamento Foglio, Quantità & Numerazione</h3>
+                <div class="field-row">
+                    <label for="sel-page-orientation">Ordine Foglio A4:</label>
+                    <select id="sel-page-orientation" onchange="cambiaOrientamentoFoglio(this.value)">
+                        <option value="portrait" selected>Verticale (14: 2×7)</option>
+                        <option value="landscape">Orizzontale (6: 2×3)</option>
+                    </select>
+                </div>
+                <div class="field-row">
+                    <label for="inp-card-count">Totale cartelle:</label>
+                    <input type="number" id="inp-card-count" min="1" value="14" onchange="aggiornaQuantitaCartelle(this.value)">
+                </div>
+                <div class="quick-qty-btns" id="quick-qty-btns">
+                    <button class="btn-xs btn-secondary" onclick="impostaQuantitaRapida(14)">1 Foglio (14)</button>
+                    <button class="btn-xs btn-secondary" onclick="impostaQuantitaRapida(28)">2 Fogli (28)</button>
+                    <button class="btn-xs btn-secondary" onclick="impostaQuantitaRapida(42)">3 Fogli (42)</button>
+                </div>
+                <div class="field-row">
+                    <label for="inp-num-prefix">Prefisso numero:</label>
+                    <input type="text" id="inp-num-prefix" value="Cartella #" oninput="aggiornaStileLive()">
+                </div>
+                <div class="field-row">
+                    <label for="inp-num-start">Inizia da N°:</label>
+                    <input type="number" id="inp-num-start" min="1" value="1" oninput="aggiornaStileLive()">
+                </div>
+                <div class="field-row">
+                    <label for="inp-num-pad">Cifre (es. 001):</label>
+                    <select id="inp-num-pad" onchange="aggiornaStileLive()">
+                        <option value="1">1 (1, 2, 3)</option>
+                        <option value="2">2 (01, 02, 03)</option>
+                        <option value="3" selected>3 (001, 002, 003)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>2. Testi & Grandezza Scritte (px)</h3>
+                
+                <div class="field-col">
+                    <div class="label-size-row">
+                        <label for="inp-header-title">Titolo Principale:</label>
+                        <input type="number" id="size-header-title" class="size-inp" min="6" max="24" step="0.5" value="10.5" title="Grandezza Titolo (px)" oninput="aggiornaStileLive()">
+                    </div>
+                    <input type="text" id="inp-header-title" value="TOMBOLA DI NATALE 2026" oninput="aggiornaStileLive()">
+                </div>
+
+                <div class="field-col">
+                    <div class="label-size-row">
+                        <label for="inp-subtitle-text">Sottotitolo / Evento:</label>
+                        <input type="number" id="size-subtitle-text" class="size-inp" min="5" max="18" step="0.5" value="8" title="Grandezza Sottotitolo (px)" oninput="aggiornaStileLive()">
+                    </div>
+                    <input type="text" id="inp-subtitle-text" value="Serata in Famiglia • Edizione Speciale" oninput="aggiornaStileLive()">
+                </div>
+
+                <div class="field-col">
+                    <div class="label-size-row">
+                        <label for="inp-series-label">Etichetta Serie (prima della cartella):</label>
+                        <input type="number" id="size-series-label" class="size-inp" min="5" max="18" step="0.5" value="8.5" title="Grandezza Etichetta (px)" oninput="aggiornaStileLive()">
+                    </div>
+                    <input type="text" id="inp-series-label" value="Serie" oninput="aggiornaStileLive()">
+                </div>
+
+                <div class="field-row">
+                    <label for="size-serial-badge">Grandezza N° Cartella (px):</label>
+                    <input type="number" id="size-serial-badge" class="size-inp" min="6" max="20" step="0.5" value="9.5" oninput="aggiornaStileLive()">
+                </div>
+
+                <div class="field-col">
+                    <div class="label-size-row">
+                        <label for="inp-footer-left">Piè di pagina (Sinistra):</label>
+                        <input type="number" id="size-footer-left" class="size-inp" min="5" max="16" step="0.5" value="8" title="Grandezza Piè di Pagina Sx (px)" oninput="aggiornaStileLive()">
+                    </div>
+                    <input type="text" id="inp-footer-left" value="Ambo • Terno • Quaterna • Cinquina • Tombola" oninput="aggiornaStileLive()">
+                </div>
+
+                <div class="field-col">
+                    <div class="label-size-row">
+                        <label for="inp-footer-right">Piè di pagina (Destra):</label>
+                        <input type="number" id="size-footer-right" class="size-inp" min="5" max="16" step="0.5" value="8" title="Grandezza Piè di Pagina Dx (px)" oninput="aggiornaStileLive()">
+                    </div>
+                    <input type="text" id="inp-footer-right" value="Buona Fortuna!" oninput="aggiornaStileLive()">
+                </div>
+
+                <div class="label-size-row" style="margin-top:2px;">
+                    <label class="checkbox-inline" style="margin-top:0;">
+                        <input type="checkbox" id="chk-player-line" onchange="aggiornaStileLive()">
+                        Riga "Giocatore: _____"
+                    </label>
+                    <input type="number" id="size-player-line" class="size-inp" min="5" max="16" step="0.5" value="8" title="Grandezza Riga Giocatore (px)" oninput="aggiornaStileLive()">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>3. Struttura Layout & Scrittura</h3>
+                <div class="field-row">
+                    <label for="sel-layout-style">Posizione Testata:</label>
+                    <select id="sel-layout-style" onchange="aggiornaStileLive()">
+                        <option value="top">In alto (Classica)</option>
+                        <option value="side">Fascia laterale sinistra</option>
+                    </select>
+                </div>
+                <div class="field-row">
+                    <label for="sel-cell-shape">Forma caselle:</label>
+                    <select id="sel-cell-shape" onchange="aggiornaStileLive()">
+                        <option value="rounded">Arrotondate</option>
+                        <option value="square">Squadrate</option>
+                        <option value="circle">Cerchi / Ovali</option>
+                    </select>
+                </div>
+                <div class="field-row">
+                    <label for="sel-border-style">Stile bordo:</label>
+                    <select id="sel-border-style" onchange="aggiornaStileLive()">
+                        <option value="solid">Continuo</option>
+                        <option value="double">Doppio</option>
+                        <option value="dashed">Tratteggiato</option>
+                    </select>
+                </div>
+                <div class="field-row">
+                    <label for="inp-font-style">Stile scrittura:</label>
+                    <select id="inp-font-style" onchange="aggiornaStileLive()">
+                        <option value="opensans">Open Sans</option>
+                        <option value="italic">Corsivo</option>
+                    </select>
+                </div>
+                <div class="field-row">
+                    <label for="rng-num-size">Grandezza numeri:</label>
+                    <input type="range" id="rng-num-size" min="0.75" max="1.25" step="0.05" value="1" oninput="aggiornaStileLive()">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>4. Temi, Colori & Trama</h3>
+                <div class="field-row">
+                    <label for="sel-preset-theme">Tema rapido:</label>
+                    <select id="sel-preset-theme" onchange="applicaTemaPredefinito(this.value)">
+                        <option value="classic">🏛️ Classica Napoletana</option>
+                        <option value="christmas">🎄 Natale Oro & Rosso</option>
+                        <option value="vietri">🌊 Maiolica Vietri</option>
+                        <option value="vintage">📜 Pergamena Antica</option>
+                        <option value="neon">🌌 Notte Neon</option>
+                        <option value="minimal">⬜ Minimal Bianco/Nero</option>
+                    </select>
+                </div>
+                <div class="colors-grid">
+                    <div>
+                        <label>Bordo/Titolo</label>
+                        <input type="color" id="col-primary" value="#c0392b" oninput="aggiornaStileLive()">
+                    </div>
+                    <div>
+                        <label>Sfondo Carta</label>
+                        <input type="color" id="col-bg" value="#fdf6e3" oninput="aggiornaStileLive()">
+                    </div>
+                    <div>
+                        <label>Caselle Vuote</label>
+                        <input type="color" id="col-empty" value="#e6dec8" oninput="aggiornaStileLive()">
+                    </div>
+                    <div>
+                        <label>Testo Numeri</label>
+                        <input type="color" id="col-text" value="#2c3e50" oninput="aggiornaStileLive()">
+                    </div>
+                </div>
+                <div class="field-row">
+                    <label for="sel-bg-pattern">Trama sfondo:</label>
+                    <select id="sel-bg-pattern" onchange="aggiornaStileLive()">
+                        <option value="none">Nessuna (Tinta unita)</option>
+                        <option value="dots">Puntini delicati</option>
+                        <option value="stripes">Righe sottili</option>
+                        <option value="diagonal">Trama diagonale</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>5. Aggiungi Immagini / Sfondi</h3>
+                
+                <div class="img-upload-box">
+                    <label>🖼️ Logo Intestazione:</label>
+                    <div class="file-btn-row">
+                        <input type="file" id="file-logo" accept="image/*" onchange="caricaImmagine(event, 'logo')">
+                        <button class="btn-xs btn-danger" onclick="rimuoviImmagine('logo')">✖</button>
+                    </div>
+                </div>
+
+                <div class="img-upload-box">
+                    <label>🌄 Immagine Sfondo Intera Cartella:</label>
+                    <div class="file-btn-row">
+                        <input type="file" id="file-card-bg" accept="image/*" onchange="caricaImmagine(event, 'cardBg')">
+                        <button class="btn-xs btn-danger" onclick="rimuoviImmagine('cardBg')">✖</button>
+                    </div>
+                </div>
+
+                <div class="img-upload-box">
+                    <label>💧 Filigrana Centrale:</label>
+                    <div class="file-btn-row">
+                        <input type="file" id="file-watermark" accept="image/*" onchange="caricaImmagine(event, 'watermark')">
+                        <button class="btn-xs btn-danger" onclick="rimuoviImmagine('watermark')">✖</button>
+                    </div>
+                    <div class="field-row" style="margin-top:4px;">
+                        <label>Opacità filigrana:</label>
+                        <input type="range" id="rng-watermark-opacity" min="0.05" max="0.65" step="0.05" value="0.18" oninput="aggiornaStileLive()">
+                    </div>
+                </div>
+
+                <div class="img-upload-box">
+                    <label>✨ Icona nelle Caselle Vuote:</label>
+                    <div class="file-btn-row">
+                        <input type="file" id="file-empty-icon" accept="image/*" onchange="caricaImmagine(event, 'emptyIcon')">
+                        <button class="btn-xs btn-danger" onclick="rimuoviImmagine('emptyIcon')">✖</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-print-actions">
+                <button class="btn-primary btn-full" onclick="cambiaVista('a4')">👁️ Anteprima Foglio A4 (<span id="btn-preview-per-page">14</span>/pag)</button>
+                <button class="btn-success btn-full" onclick="stampaFogliA4()">🖨️ Stampa / Salva PDF (<span id="btn-print-per-page">14</span>/pag)</button>
+                <button class="btn-info btn-full" onclick="scaricaPDFDiretto()">📥 Scarica File .PDF</button>
+            </div>
+        </aside>
+
+        <main class="studio-main">
+            <div class="studio-toolbar">
+                <div>
+                    <h2>Anteprima Cartelle (<span id="demo-total-label">14</span> cartelle • <span id="demo-pages-label">1 foglio</span> A4)</h2>
+                    <p class="hint" id="demo-layout-hint">Le cartelle occupano <strong>tutto il foglio A4</strong> (14 per pagina: 2 colonne × 7 righe).</p>
+                </div>
+                <div class="toolbar-btns">
+                    <button class="btn-warning btn-sm" onclick="rigeneraTutteLeCartelle()">🎲 Rigenera Tutte</button>
+                    <button class="btn-info btn-sm" onclick="aggiungiSingolaCartella()">➕ Aggiungi Cartella</button>
+                </div>
+            </div>
+
+            <div id="demo-cards-grid" class="demo-cards-grid"></div>
+        </main>
+    </div>
+
+    <!-- =========================================================
+         2. VISTA ANTEPRIMA FOGLIO A4 (VERTICALE 2x7 O ORIZZONTALE 2x3)
+         ========================================================= -->
+    <div id="view-a4" class="a4-preview-wrapper hidden">
+        <div class="a4-toolbar no-print">
+            <div class="a4-info">
+                <h2 id="a4-toolbar-title">📄 Impaginazione Stampa A4 a Pieno Foglio (14 Cartelle)</h2>
+                <p id="a4-toolbar-desc">Formato A4 Verticale (2 colonne × 7 righe) a tutta pagina con linee di taglio.</p>
+            </div>
+            <div class="a4-btns">
+                <select id="sel-a4-orientation" onchange="cambiaOrientamentoFoglio(this.value)" style="padding: 8px 10px; border-radius: 7px; border: 1px solid #455a64; background-color: #16202a; color: #fff; font-weight: bold;">
+                    <option value="portrait" selected>Verticale (14: 2×7)</option>
+                    <option value="landscape">Orizzontale (6: 2×3)</option>
+                </select>
+                <button class="btn-secondary" onclick="cambiaVista('demo')">⬅️ Torna all'Editor</button>
+                <button class="btn-success" onclick="stampaFogliA4()">🖨️ Stampa / Salva PDF</button>
+                <button class="btn-info" onclick="scaricaPDFDiretto()">📥 Scarica File .PDF</button>
+            </div>
+        </div>
+
+        <div id="a4-sheets-container" class="a4-sheets-container"></div>
+    </div>
+
+    <!-- =========================================================
+         3. VISTA GIOCO & TABELLONE 1-90
+         ========================================================= -->
+    <div id="view-game" class="game-layout hidden no-print">
+        <div class="control-banner">
+            <div class="last-number-box">
+                <span class="label">ULTIMO NUMERO</span>
+                <div id="current-number" class="number-ball">--</div>
+                <div id="smorfia-text" class="smorfia">Pronto per iniziare!</div>
+            </div>
+
+            <div class="actions-box">
+                <div class="stats-row">
+                    <span>Estratti: <strong id="extracted-count">0</strong>/90</span>
+                    <span>Rimanenti: <strong id="remaining-count">90</strong></span>
+                </div>
+
+                <div class="history-box">
+                    <span class="history-label">Ultimi usciti:</span>
+                    <div id="last-numbers-list" class="history-balls"></div>
+                </div>
+
+                <div class="btn-group">
+                    <button id="btn-extract" class="btn-primary btn-large" onclick="estraiNumero()">🎲 Estrai Numero</button>
+                    <button class="btn-danger" onclick="resetPartita()">🔄 Azzera Estrazioni</button>
+                </div>
+
+                <div class="manual-box">
+                    <input type="number" id="manual-number-input" min="1" max="90" placeholder="N° uscito (1-90)">
+                    <button class="btn-secondary" onclick="inserisciNumeroManuale()">Segna Manuale</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="prizes-bar" class="prizes-bar">
+            <span class="prize-badge" id="prize-ambo">Ambo</span>
+            <span class="prize-badge" id="prize-terno">Terno</span>
+            <span class="prize-badge" id="prize-quaterna">Quaterna</span>
+            <span class="prize-badge" id="prize-cinquina">Cinquina</span>
+            <span class="prize-badge" id="prize-tombola">TOMBOLA</span>
+        </div>
+
+        <div class="play-area">
+            <div class="cards-section">
+                <div class="section-header">
+                    <h2>🎟️ Cartelle in Gioco (<span id="game-cards-count">14</span>)</h2>
+                    <label class="auto-mark-toggle">
+                        <input type="checkbox" id="chk-auto-mark" checked> Segna automaticamente
+                    </label>
+                </div>
+                <div id="game-cards-container" class="game-cards-grid"></div>
+            </div>
+
+            <div class="tabellone-section">
+                <div class="section-header">
+                    <h2>📋 Tabellone (1 - 90)</h2>
+                    <span class="hint">Clicca su un numero per segnarlo/annullarlo</span>
+                </div>
+                <div id="tabellone-grid" class="tabellone-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODALE EDITOR NUMERI SINGOLA CARTELLA
+         ========================================================= -->
+    <div id="number-editor-modal" class="modal-overlay hidden no-print">
+        <div class="modal-content editor-modal-box">
+            <div class="modal-header-row">
+                <h2 id="editor-modal-title">✏️ Modifica Numeri Cartella</h2>
+                <button class="btn-secondary btn-xs" onclick="chiudiEditorNumeri()">✖</button>
+            </div>
+            <p class="hint" style="margin-bottom: 10px;">
+                Inserisci 5 numeri per riga (15 totali). Ogni colonna accetta solo la propria decina (1-9, 10-19, ..., 80-90).
+            </p>
+            <div id="editor-error-box" class="editor-error hidden"></div>
+            <div class="editor-col-labels">
+                <span>1-9</span><span>10-19</span><span>20-29</span><span>30-39</span><span>40-49</span><span>50-59</span><span>60-69</span><span>70-79</span><span>80-90</span>
+            </div>
+            <div id="editor-grid-inputs" class="editor-grid-inputs"></div>
+            <div class="editor-modal-actions">
+                <button class="btn-secondary" onclick="svuotaEditorNumeri()">🧹 Svuota</button>
+                <button class="btn-warning" onclick="compilaCasualeEditorNumeri()">🎲 Casuale</button>
+                <button class="btn-success" onclick="salvaNumeriCartella()">✅ Salva Cartella</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP VINCITA -->
+    <div id="win-modal" class="modal-overlay hidden no-print">
+        <div class="modal-content">
+            <h2 id="win-title">🎉 COMPLIMENTI!</h2>
+            <p id="win-message"></p>
+            <button class="btn-primary" onclick="chiudiModal()">Continua</button>
+        </div>
+    </div>
+
+    <!-- Script divisi per vista/funzionalità -->
+    <script src="js/tombola-core.js"></script>
+    <script src="js/tombola-studio.js"></script>
+    <script src="js/tombola-a4.js"></script>
+    <script src="js/tombola-game.js"></script>
+    <script src="../../anti-inspect.js"></script>
+</body>
+</html>

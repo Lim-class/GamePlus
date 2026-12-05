@@ -1,0 +1,309 @@
+/* =========================================================
+   VISTA DEMO & STUDIO EDITOR
+   ========================================================= */
+.studio-layout {
+    width: 100%;
+    max-width: 1440px;
+    display: grid;
+    grid-template-columns: 365px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+@media (max-width: 980px) {
+    .studio-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.studio-sidebar {
+    background-color: var(--panel-bg);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid #34495e;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    max-height: calc(100vh - 105px);
+    overflow-y: auto;
+}
+
+@media (max-width: 980px) {
+    .studio-sidebar {
+        max-height: none;
+    }
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #34495e;
+    padding-bottom: 8px;
+}
+
+.sidebar-header h2 {
+    font-size: 1.15rem;
+    color: var(--accent-gold);
+}
+
+.control-group {
+    background-color: rgba(0, 0, 0, 0.22);
+    padding: 11px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.control-group h3 {
+    font-size: 0.85rem;
+    color: #81d4fa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.json-actions-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.field-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+}
+
+.field-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.82rem;
+}
+
+.label-size-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+}
+
+.checkbox-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    margin-top: 2px;
+}
+
+.studio-sidebar input[type="text"],
+.studio-sidebar input[type="number"],
+.studio-sidebar select {
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid #455a64;
+    background-color: #16202a;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.studio-sidebar input[type="number"] { width: 85px; }
+.studio-sidebar input[type="number"].size-inp {
+    width: 58px;
+    padding: 3px 5px;
+    text-align: center;
+    font-size: 0.76rem;
+}
+.studio-sidebar input[type="text"] { width: 100%; }
+
+.quick-qty-btns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.colors-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 0.76rem;
+}
+
+.colors-grid div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #16202a;
+    padding: 4px 7px;
+    border-radius: 6px;
+}
+
+.colors-grid input[type="color"] {
+    width: 26px;
+    height: 22px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.img-upload-box {
+    background: #16202a;
+    padding: 7px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.file-btn-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.file-btn-row input[type="file"] {
+    font-size: 0.72rem;
+    max-width: 225px;
+    color: #bdc3c7;
+}
+
+.sidebar-print-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-top: 4px;
+}
+
+/* AREA ANTEPRIMA */
+.studio-main {
+    background-color: var(--panel-bg);
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid #34495e;
+}
+
+.studio-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #34495e;
+}
+
+.studio-toolbar h2 {
+    font-size: 1.2rem;
+    color: var(--accent-gold);
+}
+
+.toolbar-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.demo-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 720px) {
+    .demo-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.demo-card-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 8px;
+    border-radius: 10px;
+}
+
+.demo-card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #bdc3c7;
+}
+
+/* MODALE EDITOR NUMERI SINGOLA CARTELLA */
+.modal-content.editor-modal-box {
+    max-width: 650px;
+    text-align: left;
+}
+
+.modal-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.modal-header-row h2 { color: var(--accent-gold); font-size: 1.3rem; }
+
+.editor-error {
+    background-color: rgba(231, 76, 60, 0.25);
+    border: 1px solid var(--accent-red);
+    color: #ff8a80;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.editor-col-labels {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 5px;
+    text-align: center;
+    font-size: 0.72rem;
+    color: #bdc3c7;
+    margin-bottom: 4px;
+}
+
+.editor-grid-inputs {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 5px;
+    margin-bottom: 16px;
+}
+
+.editor-num-input {
+    width: 100%;
+    aspect-ratio: 1.15 / 1;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: 1.5px solid #607d8b;
+    background-color: #ffffff;
+    color: #1a252f;
+}
+
+.editor-num-input.invalid {
+    border-color: var(--accent-red);
+    background-color: #fadbd8;
+}
+
+.editor-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}

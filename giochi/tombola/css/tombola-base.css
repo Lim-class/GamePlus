@@ -1,0 +1,411 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;0,800;1,400;1,700;1,800&display=swap');
+
+:root {
+    --bg-dark: #16202a;
+    --panel-bg: #22303c;
+    --card-bg: #2c3e50;
+    --accent-gold: #f1c40f;
+    --accent-red: #e74c3c;
+    --accent-green: #27ae60;
+    --accent-blue: #2980b9;
+    --text-light: #ecf0f1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    min-height: 100vh;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* TOP BAR */
+.top-bar {
+    width: 100%;
+    max-width: 1440px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--card-bg);
+}
+
+.top-bar h1 {
+    color: var(--accent-gold);
+    font-size: 1.7rem;
+    letter-spacing: 1.5px;
+}
+
+.top-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tab-btn {
+    background-color: var(--card-bg);
+    color: #bdc3c7;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: 2px solid transparent;
+}
+
+.tab-btn.active {
+    background-color: var(--accent-blue);
+    color: #ffffff;
+    border-color: var(--accent-gold);
+}
+
+.btn-home {
+    background-color: var(--card-bg);
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-home:hover {
+    background-color: var(--accent-red);
+}
+
+/* BOTTONI GENERALI */
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 9px 15px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: white;
+    font-family: 'Open Sans', sans-serif;
+    transition: transform 0.12s, filter 0.2s;
+}
+
+button:hover { filter: brightness(1.1); transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+
+.btn-primary { background-color: var(--accent-blue); }
+.btn-success { background-color: var(--accent-green); }
+.btn-danger { background-color: var(--accent-red); }
+.btn-secondary { background-color: #607d8b; }
+.btn-info { background-color: #8e44ad; }
+.btn-warning { background-color: #d35400; }
+.btn-large { font-size: 1.05rem; padding: 12px 20px; }
+.btn-sm { padding: 6px 11px; font-size: 0.82rem; }
+.btn-xs { padding: 4px 8px; font-size: 0.78rem; }
+.btn-full { width: 100%; padding: 11px; font-size: 0.95rem; }
+
+.hint {
+    font-size: 0.82rem;
+    color: #bdc3c7;
+}
+
+/* =========================================================
+   DESIGN CARTELLA TOMBOLA UNIFICATO (CONDIVISO TRA TUTTE LE VISTE)
+   ========================================================= */
+.tombola-card {
+    position: relative;
+    width: 100%;
+    height: 42.4mm;
+    border-radius: 4px;
+    padding: 3.5px 5.5px;
+    border-width: 2px;
+    border-style: var(--card-border-style, solid);
+    border-color: var(--card-primary, #c0392b);
+    background-color: var(--card-bg-color, #fdf6e3);
+    background-size: cover;
+    background-position: center;
+    color: var(--card-text-color, #2c3e50);
+    font-family: 'Open Sans', sans-serif;
+    font-style: var(--card-font-style, normal);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: none;
+}
+
+.tombola-card.layout-side {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 5px;
+}
+
+.tombola-card.layout-side .tombola-card-header {
+    flex-direction: column;
+    justify-content: space-between;
+    border-bottom: none;
+    border-right: 1.5px solid var(--card-primary, #c0392b);
+    padding-bottom: 0;
+    padding-right: 4px;
+    margin-bottom: 0;
+    width: 26%;
+    text-align: center;
+}
+
+.tombola-card.layout-side .card-header-left {
+    flex-direction: column;
+    text-align: center;
+}
+
+.tombola-card.layout-side .card-header-right {
+    align-items: center;
+    flex-direction: column;
+}
+
+.tombola-card.layout-side .card-event-title {
+    white-space: normal;
+    line-height: 1.05;
+}
+
+.tombola-card.layout-side .card-body-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-body-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+}
+
+/* Trame di sfondo */
+.tombola-card.pattern-dots {
+    background-image: radial-gradient(rgba(0, 0, 0, 0.09) 1.1px, transparent 1.1px);
+    background-size: 9px 9px;
+}
+.tombola-card.pattern-stripes {
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 6px,
+        rgba(0, 0, 0, 0.045) 6px,
+        rgba(0, 0, 0, 0.045) 8px
+    );
+}
+.tombola-card.pattern-diagonal {
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 7px,
+        rgba(0, 0, 0, 0.05) 7px,
+        rgba(0, 0, 0, 0.05) 9px
+    );
+}
+
+.card-watermark {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    max-width: 55%;
+    max-height: 75%;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tombola-card-header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 2px;
+    border-bottom: 1.2px solid var(--card-primary, #c0392b);
+    padding-bottom: 2px;
+    flex-shrink: 0;
+}
+
+.card-header-left {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+}
+
+.card-title-block {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.card-logo-img {
+    height: 16px;
+    width: auto;
+    max-width: 38px;
+    object-fit: contain;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.card-event-title {
+    font-weight: 800;
+    font-size: var(--size-title, 10.5px);
+    line-height: 1.1;
+    color: var(--card-primary, #c0392b);
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-event-subtitle {
+    font-size: var(--size-subtitle, 8px);
+    line-height: 1.05;
+    font-weight: 700;
+    opacity: 0.85;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-header-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.card-serial-badge {
+    font-weight: 800;
+    font-size: var(--size-serial, 9.5px);
+    background-color: var(--card-primary, #c0392b);
+    color: #ffffff;
+    padding: 1px 5px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+.card-series-tag {
+    font-size: var(--size-series, 8.5px);
+    font-weight: 800;
+    opacity: 0.9;
+    white-space: nowrap;
+}
+
+.card-rows {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2px;
+    min-height: 0;
+}
+
+.card-cell {
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: var(--cell-radius, 3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: calc(0.86rem * var(--num-scale, 1));
+    line-height: 1;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: var(--card-text-color, #2c3e50);
+    user-select: none;
+    overflow: hidden;
+}
+
+.card-cell.empty {
+    background-color: var(--card-empty-color, #e6dec8);
+}
+
+.card-cell.empty img {
+    width: 65%;
+    height: 65%;
+    object-fit: contain;
+    opacity: 0.8;
+}
+
+.card-cell.has-number {
+    cursor: pointer;
+}
+
+.card-cell.marked {
+    background-color: var(--card-primary, #c0392b) !important;
+    color: #ffffff !important;
+    border-color: #000000;
+}
+
+.tombola-card-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.05;
+    margin-top: 2px;
+    opacity: 0.88;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.footer-left-text {
+    font-size: var(--size-footer-left, 8px);
+}
+
+.footer-right-text {
+    font-size: var(--size-footer-right, 8px);
+}
+
+.card-player-line {
+    position: relative;
+    z-index: 1;
+    font-size: var(--size-player-line, 8px);
+    line-height: 1.05;
+    font-weight: 700;
+    margin-top: 1.5px;
+    border-top: 1px dashed rgba(0,0,0,0.25);
+    padding-top: 1.5px;
+    flex-shrink: 0;
+}
+
+/* MODALI COMUNI */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 15px;
+}
+
+.modal-content {
+    background-color: var(--panel-bg);
+    padding: 24px;
+    border-radius: 14px;
+    border: 2.5px solid var(--accent-gold);
+    text-align: center;
+    max-width: 440px;
+    width: 100%;
+}
